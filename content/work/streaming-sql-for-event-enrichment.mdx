@@ -1,0 +1,31 @@
+---
+title: "Streaming SQL for Event Enrichment"
+slug: "streaming-sql-for-event-enrichment"
+index: "02"
+date: "2025"
+excerpt: "Moving a batch enrichment pipeline onto streaming SQL to cut latency and simplify the codebase."
+tags: ["Kafka", "ksqlDB", "Go"]
+status: "Production"
+role: "Backend Engineer"
+stats: ["Latency: hours → seconds", "40% less pipeline code", "No new infra to operate"]
+---
+
+## Context
+
+An enrichment step joined incoming events against slowly-changing reference data before they reached downstream consumers.
+
+## Problem
+
+The batch join ran hourly, which meant every downstream feature waited on it, even features that only needed rough recency.
+
+## Decision
+
+Rewrote the join as a streaming SQL query against a compacted topic, replacing several hundred lines of custom batch code.
+
+## Result
+
+Enrichment latency dropped from hours to seconds, and the pipeline became simple enough that on-call engineers could read the SQL directly during incidents.
+
+## What I Learned
+
+Streaming SQL earns its complexity when the join logic is genuinely simple — it stops being worth it once you need much branching.

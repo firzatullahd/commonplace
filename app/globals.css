@@ -1,0 +1,227 @@
+@import "tailwindcss";
+/* Fonts are loaded via a <link> in app/layout.tsx (not @import here) — */
+/* Next's CSS bundler reorders same-file @imports after Tailwind's own */
+/* generated rules, which is invalid CSS; a <head> link has no such constraint. */
+
+/* ---- Design tokens (verbatim from design handoff tokens/*.css) ---- */
+
+:root {
+  --background: #f7f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #f0f0ec;
+  --text-primary: #181816;
+  --text-secondary: #60605a;
+  --text-muted: #8a8a82;
+  --border: #ddddd6;
+  --border-strong: #c5c5bc;
+  --accent: #315c4c;
+  --accent-hover: #24483b;
+  --accent-soft: #e3ece7;
+  --code-background: #ecece6;
+  --success: #3f6b50;
+  --warning: #9a6825;
+  --danger: #99443f;
+
+  /* var(--font-inter)/var(--font-jetbrains-mono) come from next/font in app/layout.tsx — */
+  /* self-hosted + preloaded automatically, same families/weights the design specifies. */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "SF Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.5rem;
+  --leading-body: 1.65;
+  --leading-article: 1.75;
+  --article-font-size: 1.05rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+  --content-width: 1120px;
+  --article-width: 720px;
+  --pad-desktop: 40px;
+  --pad-mobile: 20px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --transition-fast: 120ms;
+  --transition-default: 180ms;
+  --transition-slow: 240ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-elevated: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] {
+  --background: #171816;
+  --surface: #1e201d;
+  --surface-subtle: #252824;
+  --text-primary: #ecede8;
+  --text-secondary: #a7aba2;
+  --text-muted: #777c73;
+  --border: #343833;
+  --border-strong: #454a43;
+  --accent: #84aa96;
+  --accent-hover: #a1c0ae;
+  --accent-soft: #25342c;
+  --code-background: #20231f;
+  --success: #5d9273;
+  --warning: #c08a42;
+  --danger: #c06a63;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- Tailwind v4 theme mapping — every utility resolves through the ---- */
+/* runtime custom properties above, so next-themes flipping data-theme is ---- */
+/* the only thing that ever changes a color on screen. ---- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-code-background: var(--code-background);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-4xl: var(--text-4xl);
+  --text-5xl: var(--text-5xl);
+  --text-article: var(--article-font-size);
+
+  --leading-body: var(--leading-body);
+  --leading-article: var(--leading-article);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-elevated: var(--shadow-elevated);
+  --ease-standard: var(--ease-standard);
+}
+
+/* ---- Base reset (verbatim from tokens/base.css) ---- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Work case-study body: each ## section gets a divider above it (except */
+/* the first), matching the design's Divider-between-sections layout */
+/* without needing a literal <Divider/> between every MDX heading. */
+.prose-sections h2:not(:first-of-type) {
+  margin-top: 8px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---- Shiki dual-theme code highlighting (rehype-pretty-code) ---- */
+/* Tokens carry both --shiki-light/--shiki-dark custom props (defaultColor: */
+/* false in next.config.ts); which one is visible follows our own */
+/* data-theme attribute rather than prefers-color-scheme, so a manual */
+/* toggle overrides the system theme for code too. */
+
+figure[data-rehype-pretty-code-figure] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+figure[data-rehype-pretty-code-figure] > [data-rehype-pretty-code-title] {
+  padding: 8px 14px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+figure[data-rehype-pretty-code-figure] > div {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Shiki's dual-theme output inlines a literal light-theme color per span */
+/* (highest CSS priority short of !important) alongside the --shiki-*  */
+/* vars, so the dark override needs !important to actually win. */
+[data-theme="dark"] pre code span {
+  color: var(--shiki-dark) !important;
+}

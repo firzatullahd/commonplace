@@ -1,0 +1,43 @@
+---
+title: "Automated Reconciliation"
+slug: "automated-reconciliation"
+index: "01"
+date: "2026"
+excerpt: "Replacing a manual cross-system reconciliation process with an automated daily workflow."
+tags: ["Go", "Kafka", "PostgreSQL"]
+status: "Production"
+role: "Backend Engineer"
+stats: ["6 hours → 30 seconds", "Zero DBA dependency", "Daily discrepancy detection"]
+---
+
+## Context
+
+Two independently-owned systems recorded the same transactions on different schedules. Any drift between them was caught, if at all, by a manual spreadsheet comparison run once a week.
+
+## Problem
+
+By the time a discrepancy surfaced, it had usually already reached a customer. The manual process took six hours and depended on a DBA pulling ad-hoc queries.
+
+## Constraints
+
+No downtime on either source system was acceptable, and the reconciliation job could not add meaningful load during business hours.
+
+## Investigation
+
+Looked at streaming CDC versus a scheduled batch diff. Batch won: the discrepancy tolerance was measured in hours, not seconds, and batch was far simpler to reason about and operate.
+
+## Decision
+
+A daily Go job reads both systems, computes a diff, and writes discrepancies to a queue for review — no DBA in the loop, no shared database access.
+
+## Implementation
+
+Kafka carries the extracted records; PostgreSQL stores the diff results and history. The job runs unattended and alerts only when it finds something.
+
+## Result
+
+Detected production data inconsistencies before they became customer-facing failures. Detection time dropped from six hours of manual work to about thirty seconds of automated comparison.
+
+## What I Learned
+
+Most of the value came from making the failure visible quickly, not from anything clever in the diff algorithm itself.

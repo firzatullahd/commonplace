@@ -1,0 +1,45 @@
+---
+title: "Why we stopped treating Kafka DLQ as a dumping ground"
+slug: "why-we-stopped-treating-kafka-dlq-as-a-dumping-ground"
+date: "2026-08-08"
+excerpt: "Dead-letter queues are supposed to be a safety net, not a place where failed messages go to be forgotten."
+tags: ["kafka", "reliability"]
+category: "Engineering"
+readingTime: "8 min"
+eyebrow: "ENGINEERING / SYSTEMS"
+---
+
+A dead-letter queue exists to catch messages a consumer couldn't process. In practice, it often becomes the place where problems go to be quietly ignored — nobody owns triage, nobody sets a retention policy, and the queue grows until someone notices it during an incident.
+
+<Callout type="tradeoff">
+  Alerting on every DLQ message creates noise. Alerting on none of them creates blind spots.
+</Callout>
+
+The fix wasn't a smarter retry policy. It was treating the DLQ as a first-class queue with an owner, a triage process, and a dashboard — the same rigor as the primary pipeline.
+
+<Figure caption="Fig 1 — dead-letter triage flow">
+  <Diagram nodes={["Consumer", "DLQ", "Triage", "Retry", "Database"]} highlight={2} />
+</Figure>
+
+Here's roughly what the triage consumer looks like:
+
+```go title="triage.go"
+func Triage(ctx context.Context, dlq Queue) error {
+	msgs, err := dlq.Peek(ctx, 100)
+	if err != nil {
+		return err
+	}
+	for _, m := range msgs {
+		if err := classify(m); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+```
+
+<Divider />
+
+<Callout type="lesson">
+  A DLQ without an owner isn't a safety net. It's just a slower way to lose the same data.
+</Callout>
