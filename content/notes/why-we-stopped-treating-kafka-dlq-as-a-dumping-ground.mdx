@@ -9,7 +9,7 @@ readingTime: "8 min"
 eyebrow: "ENGINEERING / SYSTEMS"
 ---
 
-A dead-letter queue exists to catch messages a consumer couldn't process. In practice, it often becomes the place where problems go to be quietly ignored — nobody owns triage, nobody sets a retention policy, and the queue grows until someone notices it during an incident.
+A dead-letter queue exists to catch messages a consumer couldn't process. In practice, it often becomes the place where problems go to be quietly ignored — nobody owns triage, and the queue grows until someone notices it during an incident or quitely removed by retention policy.
 
 <Callout type="tradeoff">
   Alerting on every DLQ message creates noise. Alerting on none of them creates blind spots.

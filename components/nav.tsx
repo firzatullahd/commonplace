@@ -38,7 +38,7 @@ export function Nav() {
               );
             })}
             <a
-              href="https://github.com"
+              href="https://github.com/firzatullahd"
               target="_blank"
               rel="noreferrer"
               className="font-sans text-sm text-text-secondary no-underline"
