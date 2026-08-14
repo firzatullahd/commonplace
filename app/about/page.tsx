@@ -7,11 +7,10 @@ import { MonoLabel } from "@/components/primitives/MonoLabel";
 import { Link } from "@/components/primitives/Link";
 
 const principles = [
-  "Understand the failure mode.",
-  "Prefer simple systems until complexity earns its place.",
-  "Observability is part of the feature.",
-  "Production teaches things staging cannot.",
   "Engineering should make someone's work easier.",
+  "Expect failures and design for it.",
+  "Do not over-engineer.",
+  "Observability is part of the feature.", 
 ];
 
 export default function AboutPage() {
@@ -21,7 +20,7 @@ export default function AboutPage() {
         <Stack gap="12px" style={{ marginBottom: "48px" }}>
           <Heading level={1}>About</Heading>
           <Text tone="secondary" size="lg">
-            Backend engineer. I like finding the part of a system that will fail at 2 AM before it
+            Software engineer. I like finding the part of a system that will fail at 2 AM before it
             actually does.
           </Text>
         </Stack>
